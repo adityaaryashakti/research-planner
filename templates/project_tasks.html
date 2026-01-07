@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ project_name }} Tasks{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">{{ project_name }}</h1>
+    <a href="{{ url_for('project_view') }}" class="btn btn-secondary mb-3">Back</a>
+    <div class="card">
+        <div class="card-body">
+            {% if tasks %}
+            <table class="table table-hover">
+                <thead>
+                    <tr><th>Task</th><th>Status</th><th>Priority</th><th>Deadline</th></tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.task_name }}</td>
+                        <td><span class="badge bg-primary">{{ task.status }}</span></td>
+                        <td>{{ task.priority }}</td>
+                        <td>{{ task.deadline or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center py-5"><p>No tasks in this project</p></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

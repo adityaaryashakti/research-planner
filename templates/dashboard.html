@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4 col-lg-2">
+            <div class="card stat-card primary">
+                <div class="card-body text-center">
+                    <p class="stat-value">{{ stats.total }}</p>
+                    <p class="stat-label mb-0">Total Tasks</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card stat-card secondary">
+                <div class="card-body text-center">
+                    <p class="stat-value">{{ stats.in_progress }}</p>
+                    <p class="stat-label mb-0">In Progress</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card stat-card success">
+                <div class="card-body text-center">
+                    <p class="stat-value">{{ stats.completed }}</p>
+                    <p class="stat-label mb-0">Completed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card stat-card danger">
+                <div class="card-body text-center">
+                    <p class="stat-value">{{ stats.overdue }}</p>
+                    <p class="stat-label mb-0">Overdue</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card stat-card warning">
+                <div class="card-body text-center">
+                    <p class="stat-value">{{ stats.due_today }}</p>
+                    <p class="stat-label mb-0">Due Today</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card stat-card danger">
+                <div class="card-body text-center">
+                    <p class="stat-value">{{ stats.high_priority }}</p>
+                    <p class="stat-label mb-0">High Priority</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5><i class="bi bi-lightning-fill"></i> Quick Actions</h5>
+                    <a href="{{ url_for('add_task') }}" class="btn btn-primary">New Task</a>
+                    <a href="{{ url_for('tasks') }}" class="btn btn-outline-primary">View All Tasks</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">Recent Tasks (Last 7 Days)</div>
+        <div class="card-body">
+            {% if recent_tasks %}
+            <table class="table table-hover">
+                <thead>
+                    <tr><th>Task</th><th>Status</th><th>Priority</th><th>Deadline</th></tr>
+                </thead>
+                <tbody>
+                    {% for task in recent_tasks %}
+                    <tr>
+                        <td>{{ task.task_name }}</td>
+                        <td><span class="badge bg-primary">{{ task.status }}</span></td>
+                        <td><span class="priority-{{ task.priority|lower }}">{{ task.priority }}</span></td>
+                        <td>{{ task.deadline or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center py-4">
+                <p>No recent tasks</p>
+                <a href="{{ url_for('add_task') }}" class="btn btn-primary">Create Your First Task</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
